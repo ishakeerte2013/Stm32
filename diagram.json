@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-stm32-bluepill", "id": "stm32", "top": -10.96, "left": 25.17, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 122.85,
+      "left": -61.39,
+      "attrs": { "color": "red" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": 44.4, "left": 176.6, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 128.75,
+      "left": 134.4,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 159.8,
+      "left": 134.4,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "stm32:A10", "$serialMonitor:TX", "green", [] ],
+    [ "stm32:A9", "$serialMonitor:RX", "green", [] ],
+    [ "stm32:B9", "led1:A", "green", [ "h0" ] ],
+    [ "led1:C", "stm32:GND.1", "black", [ "v-0.85", "h-32.28", "v-107.9" ] ],
+    [ "stm32:GND.2", "led2:C", "black", [ "v86.4", "h94.07" ] ],
+    [ "led2:A", "r1:2", "green", [ "v0" ] ],
+    [ "r1:1", "stm32:A1", "green", [ "v0" ] ],
+    [ "stm32:A0", "btn1:1.l", "green", [ "h36.47", "v28.8" ] ],
+    [ "btn1:2.r", "stm32:3V3.1", "green", [ "h19.4", "v0.2", "h0", "v67.2", "h-230.4" ] ]
+  ],
+  "dependencies": {}
+}
